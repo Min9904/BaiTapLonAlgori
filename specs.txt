@@ -1,0 +1,1 @@
+Máy: AMD Ryzen 7 PRO 4750U (8 nhân / 16 luồng), RAM 29 GiB, hệ điều hành Fedora Linux. Trình biên dịch: g++ (GCC) 16.2.1 (Red Hat 16.2.1-3), cờ -O2. Ngôn ngữ: C++. Đo thời gian: std::chrono::steady_clock, mỗi kích thước chạy 5 bộ dữ liệu × 5 lần, lấy trung bình và độ lệch chuẩn.
