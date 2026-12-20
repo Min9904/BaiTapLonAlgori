@@ -2,7 +2,7 @@
 """Ve do thi tu results/solieu_tonghop.csv (do bang de1_min.cpp, lua chon 4).
 
 Cach dung:   python3 ve_do_thi.py [thu_muc_results]   (mac dinh: results)
-Dau ra (thu muc graphs/), tung giai thuat = thang tuyen tinh, so sanh (sosanh_*) = thang log kem ghi chu:
+Dau ra (thu muc graphs/), tung giai thuat = thang tuyen tinh, so sanh (sosanh_*) = thang log:
   <giaithuat>_time.png, <giaithuat>_ops.png   moi giai thuat 1 do thi + duong ly thuyet c*f(n)
   sosanh_1D_time.png / _ops.png, sosanh_2D_time.png / _ops.png   so sanh cac giai thuat
 Duong ly thuyet: c duoc fit bang trung vi cua y / f(n) (khong cho duong cong ve ngau nhien).
@@ -90,16 +90,10 @@ def compare(group, col, ylabel, fname, title, log=True):
     ax.set_xlabel("n  [log]"); ax.set_ylabel(ylabel + "  [log]")
     ax.set_title(title + "  (nét đứt = lý thuyết / dashed = theory)")
     ax.grid(True, which="both", alpha=0.3); ax.legend()
-    if log:   # ghi chu bat buoc tren do thi log
-        fig.text(0.5, 0.012,
-                 "⚠ THANG LOG–LOG / LOG–LOG SCALE: mỗi vạch = ×10. Đường thẳng ≠ tuyến tính! "
-                 "Độ dốc = số mũ (dốc 3 → n³).",
-                 ha="center", va="bottom", fontsize=9, fontweight="bold",
-                 bbox=dict(boxstyle="round", fc="#fff3b0", ec="#d9a400"))
-    fig.tight_layout(rect=(0, 0.06 if log else 0, 1, 1))
+    fig.tight_layout()
     fig.savefig(os.path.join(OUT, fname), dpi=150); plt.close(fig)
 
-# Do thi tung giai thuat: thang TUYEN TINH. Do thi so sanh: thang LOG (kem ghi chu).
+# Do thi tung giai thuat: thang TUYEN TINH. Do thi so sanh: thang LOG.
 for gt in D1 + D2:
     if gt not in set(df.giaithuat):
         print("Thieu du lieu:", gt); continue

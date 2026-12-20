@@ -1,2 +1,4 @@
 bai
-tests/
+x64/
+.vs/
+*.vcxproj.user

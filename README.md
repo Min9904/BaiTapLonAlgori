@@ -1,6 +1,12 @@
 # Đề 1 – Dãy con có tổng lớn nhất (1D) và hình chữ nhật con có tổng lớn nhất (2D)
 
-Môn: Phân tích và Thiết kế Thuật toán – Nhóm [TÊN NHÓM] – [DANH SÁCH THÀNH VIÊN]
+Môn: Phân tích và Thiết kế Thuật toán – Nhóm 12 
+
+Danh sách thành viên:
+
+- Võ Hùng Thịnh — MSSV: 2551010220
+- Nguyễn Minh Quốc — MSSV: 2551010193
+- TBA
 
 Thư mục này chứa mã nguồn C++, bộ test, số liệu đo thô, đồ thị và script vẽ đồ thị.
 
@@ -33,7 +39,15 @@ Vị trí trả về được đánh số từ 1 như đề bài. Khi có nhiề
 
 ## 3. Biên dịch và chạy
 
-Yêu cầu: g++ (hỗ trợ C++11 trở lên).
+Yêu cầu: Visual Studio 2019 trở lên, có workload "Desktop development with C++".
+
+1. Tạo project mới: **Create a new project** → **Empty Project** (C++).
+2. Chép `bai.cpp` vào thư mục project. Trong Solution Explorer: chuột phải **Source Files** → **Add** → **Existing Item...** → chọn `bai.cpp`.
+3. Tạo hai thư mục `tests` và `results` trong thư mục project (cùng chỗ với `bai.cpp`). Khi chạy từ Visual Studio, chương trình đọc/ghi tệp theo thư mục project.
+4. Đổi cấu hình từ **Debug** sang **Release** (bắt buộc khi đo đạc, bản Debug chậm hơn nhiều lần).
+5. Nhấn **Ctrl + F5** (Start Without Debugging) để chạy.
+
+Biên dịch bằng g++ (cách đã dùng để đo số liệu trong `results/`):
 
 ```
 mkdir -p tests results
@@ -41,17 +55,7 @@ g++ -O2 -o bai bai.cpp
 ./bai
 ```
 
-Chương trình hiện menu, nhập số rồi nhấn Enter:
-
-| Chọn | Chức năng |
-|---|---|
-| 1 | Chạy bộ test nhỏ có đáp án biết trước, in `[DUNG]` hoặc `[SAI]` |
-| 2 | Kiểm thử ngẫu nhiên (2000 mảng 1D và 500 ma trận 2D), so khớp các giải thuật với vét cạn |
-| 3 | Sinh bộ test vào thư mục `tests/` |
-| 4 | Đo đạc, ghi kết quả vào `results/` |
-| 5 | [Nếu có] Nhập dữ liệu mới từ bàn phím và chạy tất cả giải thuật |
-
-Thứ tự khuyến nghị: 1, 2, 3, 4, rồi vẽ đồ thị.
+Lưu ý: hàm `rand()` của Visual Studio sinh dãy số khác với g++, nên chức năng 3 chạy trong Visual Studio sẽ tạo tệp test khác với tệp đã dùng để đo. Muốn có lại đúng số liệu, dùng bộ test có sẵn trong thư mục `tests/`.
 
 ## 4. Định dạng tệp
 
@@ -97,9 +101,5 @@ Script đọc `results/solieu_tonghop.csv` và tạo 16 ảnh trong `graphs/`:
 
 - Máy: AMD Ryzen 7 PRO 4750U (8 nhân / 16 luồng), RAM 29 GiB, Fedora Linux.
 - Trình biên dịch: g++ (GCC) 16.2.1 (Red Hat 16.2.1-3), cờ `-O2`. Ngôn ngữ: C++.
-- Điều kiện đo: [máy ảo đã tắt / laptop có cắm sạc – ĐIỀN LẠI CHO ĐÚNG].
+- Điều kiện đo: máy ảo đã tắt / laptop có cắm sạc
 - Thời gian đo ngắn (dưới khoảng 0,01 ms) chịu nhiễu của đồng hồ, nên không dùng khi fit đường lý thuyết.
-
-## 7. Sử dụng công cụ AI
-
-[ĐIỀN LẠI CHO ĐÚNG SỰ THẬT. Ví dụ:] Script vẽ đồ thị `ve_do_thi.py` và các phần của chương trình đo đạc được viết với sự hỗ trợ của Claude (Anthropic). Số liệu đo do nhóm tự chạy trên máy ở mục 6. Mọi thành viên đã đọc và giải thích được mã nguồn.
