@@ -6,7 +6,7 @@ Danh sách thành viên:
 
 - Võ Hùng Thịnh — MSSV: 2551010220
 - Nguyễn Minh Quốc — MSSV: 2551010193
-- TBA
+- Trần Đức Tiến — MSSV: 2551010231
 
 Thư mục này chứa mã nguồn C++, bộ test, số liệu đo thô, đồ thị và script vẽ đồ thị.
 
