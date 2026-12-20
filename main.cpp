@@ -1,6 +1,6 @@
 #include "BaiTap.h"
 
-long long soPhepToan = 0;
+long long soPhepToan = 0;   // dat lai = 0 truoc moi lan chay mot giai thuat
 
 
 int main() {

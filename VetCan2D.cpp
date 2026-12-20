@@ -1,5 +1,7 @@
 #include "BaiTap.h"
 
+// Vet can 2D O(m^2 n^2): thu moi hinh chu nhat, tinh tong trong O(1) nho tong tien to 2D
+// tienTo[i][j] = tong cac o maTran[0..i-1][0..j-1]
 KetQua2D vetCan2D(const vector<vector<long long>>& maTran) {
     int soHang = (int)maTran.size();
     int soCot = (int)maTran[0].size();

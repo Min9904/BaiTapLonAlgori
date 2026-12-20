@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ve do thi tu results/solieu_tonghop.csv (do bang de1_min.cpp, lua chon 4).
+"""Ve do thi tu so lieu tho results/solieu_tho.csv (chuong trinh C++ ghi ra o lua chon 4).
 
 Cach dung:   python3 ve_do_thi.py [thu_muc_results]   (mac dinh: results)
 Dau ra (thu muc graphs/), tung giai thuat = thang tuyen tinh, so sanh (sosanh_*) = thang log:
@@ -19,7 +19,13 @@ RES = sys.argv[1] if len(sys.argv) > 1 else "results"
 OUT = "graphs"
 os.makedirs(OUT, exist_ok=True)
 
-df = pd.read_csv(os.path.join(RES, "solieu_tonghop.csv"))
+tho = pd.read_csv(os.path.join(RES, "solieu_tho.csv"))
+df = (tho.groupby(["giaithuat", "n", "loai"])
+         .agg(tb_ms=("thoigian_ms", "mean"),
+              dlc_ms=("thoigian_ms", "std"),
+              tb_sopheptoan=("sopheptoan", "mean"),
+              dlc_sopheptoan=("sopheptoan", "std"))
+         .reset_index())
 
 # f(n) ly thuyet; voi 2D, n la canh ma tran vuong (m = n)
 THEORY = {

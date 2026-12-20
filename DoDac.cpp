@@ -1,10 +1,12 @@
 #include "BaiTap.h"
 
-int SO_LAN_CHAY = 5;
+int SO_LAN_CHAY = 5;   // moi bo du lieu chay 5 lan -> 5 bo x 5 lan = 25 lan moi muc
 
+// So thu tu giai thuat: 0..3 la 1D, 4..5 la 2D
 string TEN_GIAI_THUAT[6] = { "vetCan_n3", "vetCanTienTo_n2", "chiaDeTri_nlogn",
                              "quyHoachDong_n", "vetCan2D_n4", "quyHoachDong2D_n3" };
 
+// n lon nhat moi giai thuat duoc chay (giai thuat cham qua lau voi n lon)
 int N_TOI_DA[6] = { 1000, 20000, 1000000, 1000000, 200, 1000 };
 
 
@@ -13,6 +15,7 @@ double trungBinh(const vector<double>& v) {
 }
 
 
+// Do lech chuan mau (chia cho so phan tu - 1)
 double doLechChuan(const vector<double>& v) {
     double tb = trungBinh(v);
     double tong = 0;
@@ -39,6 +42,8 @@ long long chay2D(int so, const vector<vector<long long>>& maTran) {
 }
 
 
+// Lua chon 4: do thoi gian va so phep toan, ghi results/solieu_tho.csv (moi lan chay 1 dong)
+// va results/solieu_tonghop.csv (trung binh, do lech chuan)
 void doDac() {
     ofstream fTho("results/solieu_tho.csv");
     if (!fTho) {
@@ -70,6 +75,7 @@ void doDac() {
                 vector<double> cacSoPhepToan;
 
                 for (int bo = 0; bo < SO_BO; bo++) {
+                    // Doc file TRUOC khi bam gio, de khong tinh thoi gian doc file
                     vector<long long> a;
                     vector<vector<long long>> maTran;
                     if (la1D) {

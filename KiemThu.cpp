@@ -1,8 +1,9 @@
 #include "BaiTap.h"
 
-int soLoi = 0;
+int soLoi = 0;   // so lan sai trong bo test nho
 
 
+// Chay ca 4 giai thuat 1D, so voi dap an dung (ca tong lan vi tri)
 void kiemTra1D(string tenTest, vector<long long> a, long long tongDung, int jDung, int kDung) {
     string tenGiaiThuat[4] = { "vetCan", "vetCanTienTo", "chiaDeTri", "quyHoachDong" };
     KetQua kq[4] = { vetCan(a), vetCanTienTo(a), chiaDeTri(a), quyHoachDong(a) };
@@ -25,6 +26,7 @@ void kiemTra1D(string tenTest, vector<long long> a, long long tongDung, int jDun
 }
 
 
+// Chay ca 2 giai thuat 2D, so voi dap an dung
 void kiemTra2D(string tenTest, vector<vector<long long>> maTran, long long tongDung,
                int h1, int c1, int h2, int c2) {
     string tenGiaiThuat[2] = { "vetCan2D", "quyHoachDong2D" };
@@ -49,6 +51,7 @@ void kiemTra2D(string tenTest, vector<vector<long long>> maTran, long long tongD
 }
 
 
+// Lua chon 1: bo test nho co dap an biet truoc, moi test co dap an DUY NHAT
 void kiemTraNho() {
     soLoi = 0;
 
@@ -81,11 +84,13 @@ void kiemTraNho() {
 }
 
 
+// Tinh lai tong a[j..k] de kiem tra vi tri tra ve co khop voi tong
 long long tongDoan(const vector<long long>& a, int j, int k) {
     return accumulate(a.begin() + j - 1, a.begin() + k, 0LL);
 }
 
 
+// Tinh lai tong hinh chu nhat ma giai thuat 2D tra ve
 long long tongHinh(const vector<vector<long long>>& maTran, KetQua2D kq) {
     long long tong = 0;
 
@@ -97,10 +102,12 @@ long long tongHinh(const vector<vector<long long>>& maTran, KetQua2D kq) {
 }
 
 
+// Lua chon 2: kiem thu ngau nhien, so khop cac giai thuat voi vet can
 void kiemThuNgauNhien() {
-    srand(12345);
+    srand(12345);   // seed co dinh -> chay lai ra dung ket qua cu
     int soSai = 0;
 
+    // 1D: 2000 mang ngau nhien, do dai 1..60, gia tri trong [-20, 20]
     for (int lan = 0; lan < 2000; lan++) {
         int n = rand() % 60 + 1;
         vector<long long> a(n);
@@ -121,6 +128,7 @@ void kiemThuNgauNhien() {
         }
     }
 
+    // 2D: 500 ma tran ngau nhien, kich thuoc 1..15 x 1..15
     for (int lan = 0; lan < 500; lan++) {
         int soHang = rand() % 15 + 1;
         int soCot = rand() % 15 + 1;
@@ -152,6 +160,7 @@ void kiemThuNgauNhien() {
 }
 
 
+// Lua chon 5: nhap du lieu moi tu ban phim, chay tat ca giai thuat (dung khi van dap)
 void thuDuLieuMoi() {
     cout << "1 = day 1D, 2 = ma tran 2D: ";
     int loai;
