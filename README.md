@@ -13,10 +13,23 @@ Thư mục này chứa mã nguồn C++, bộ test, số liệu đo thô, đồ t
 ## 1. Cấu trúc thư mục
 
 ```
-bench/
-├── bai.cpp            mã nguồn (các giải thuật, kiểm thử, sinh test, đo đạc)
-├── ve_do_thi.py       script vẽ đồ thị từ số liệu thô
-├── README.md          tệp này
+BaiTapLonAlgori/
+├── BaiTap.h                  khai báo chung (struct kết quả, các hàm)
+├── main.cpp                  menu chọn chức năng
+├── VetCan.cpp                1D, vét cạn
+├── VetCanTienTo.cpp          1D, vét cạn dùng tổng tiền tố
+├── ChiaDeTri.cpp             1D, chia để trị
+├── QuyHoachDong.cpp          1D, quy hoạch động (Kadane)
+├── VetCan2D.cpp              2D, vét cạn
+├── QuyHoachDong2D.cpp        2D, Kadane trên tổng cột
+├── KiemThu.cpp               kiểm thử tính đúng (chức năng 1, 2, 5)
+├── DuLieu.cpp                sinh và đọc bộ test (chức năng 3)
+├── DoDac.cpp                 đo thời gian và số phép toán (chức năng 4)
+├── BaiTapLon.sln             solution Visual Studio
+├── BaiTapLon.vcxproj(.filters)
+├── ve_do_thi.py              script vẽ đồ thị từ số liệu thô
+├── specs.txt                 cấu hình máy đo
+├── README.md                 tệp này
 ├── tests/             bộ test đã sinh sẵn (do chức năng 3 tạo ra)
 ├── results/           số liệu đo (do chức năng 4 tạo ra)
 │   ├── solieu_tho.csv       mỗi dòng là một lần chạy
@@ -39,21 +52,37 @@ Vị trí trả về được đánh số từ 1 như đề bài. Khi có nhiề
 
 ## 3. Biên dịch và chạy
 
-Yêu cầu: Visual Studio 2019 trở lên, có workload "Desktop development with C++".
+### Visual Studio (Windows)
 
-1. Tạo project mới: **Create a new project** → **Empty Project** (C++).
-2. Chép `bai.cpp` vào thư mục project. Trong Solution Explorer: chuột phải **Source Files** → **Add** → **Existing Item...** → chọn `bai.cpp`.
-3. Tạo hai thư mục `tests` và `results` trong thư mục project (cùng chỗ với `bai.cpp`). Khi chạy từ Visual Studio, chương trình đọc/ghi tệp theo thư mục project.
-4. Đổi cấu hình từ **Debug** sang **Release** (bắt buộc khi đo đạc, bản Debug chậm hơn nhiều lần).
-5. Nhấn **Ctrl + F5** (Start Without Debugging) để chạy.
+Yêu cầu: Visual Studio có workload "Desktop development with C++". Project dùng Platform Toolset v145; nếu máy dùng bản Visual Studio cũ hơn, Visual Studio sẽ hỏi chuyển (Retarget) sang toolset có sẵn, chọn OK.
 
-Biên dịch bằng g++ (cách đã dùng để đo số liệu trong `results/`):
+1. Mở `BaiTapLon.sln`.
+2. Đổi cấu hình từ **Debug** sang **Release** (bắt buộc khi đo đạc, bản Debug chậm hơn nhiều lần).
+3. Nhấn **Ctrl + F5** (Start Without Debugging) để biên dịch và chạy.
+
+Khi chạy từ Visual Studio, chương trình đọc/ghi `tests/` và `results/` trong thư mục chứa `BaiTapLon.sln`.
+
+### g++ (Linux, cách đã dùng để đo số liệu trong `results/`)
 
 ```
 mkdir -p tests results
-g++ -O2 -o bai bai.cpp
+g++ -O2 -o bai *.cpp
 ./bai
 ```
+
+### Menu
+
+Chương trình hiện menu, nhập số rồi nhấn Enter (mỗi lần chạy thực hiện một chức năng):
+
+| Chọn | Chức năng |
+|---|---|
+| 1 | Chạy bộ test nhỏ có đáp án biết trước, in `[DUNG]` hoặc `[SAI]` |
+| 2 | Kiểm thử ngẫu nhiên (2000 mảng 1D và 500 ma trận 2D), so khớp các giải thuật với vét cạn |
+| 3 | Sinh bộ test vào thư mục `tests/` |
+| 4 | Đo đạc, ghi kết quả vào `results/` |
+| 5 | Nhập dữ liệu mới từ bàn phím và chạy tất cả giải thuật |
+
+Thứ tự khuyến nghị: 1, 2, 3, 4, rồi vẽ đồ thị (mục 5).
 
 Lưu ý: hàm `rand()` của Visual Studio sinh dãy số khác với g++, nên chức năng 3 chạy trong Visual Studio sẽ tạo tệp test khác với tệp đã dùng để đo. Muốn có lại đúng số liệu, dùng bộ test có sẵn trong thư mục `tests/`.
 
@@ -73,8 +102,8 @@ Tên tệp: `1d_n<n>_<loai>_<bo>.txt` và `2d_n<n>_<loai>_<bo>.txt`, trong đó 
 - Mỗi mức có 5 bộ dữ liệu cho mỗi loại dữ liệu:
   - `ngaunhien`: số nguyên trong [-1000, 1000], gồm cả âm và dương.
   - `toanam`: số nguyên trong [-1000, -1] (trường hợp biên: đáp án là phần tử lớn nhất).
-- Seed cố định cho từng tệp (hàm `hatGiong`), nên chạy lại chức năng 3 sẽ sinh đúng các tệp cũ.
-- Giải thuật chậm chỉ chạy đến n tối đa: `vetCan` n ≤ 1000, `vetCanTienTo` n ≤ 20000, `vetCan2D` n ≤ 200 (xem `N_TOI_DA` trong mã nguồn).
+- Seed cố định cho từng tệp (hàm `hatGiong` trong `DuLieu.cpp`), nên chạy lại chức năng 3 sẽ sinh đúng các tệp cũ.
+- Giải thuật chậm chỉ chạy đến n tối đa: `vetCan` n ≤ 1000, `vetCanTienTo` n ≤ 20000, `vetCan2D` n ≤ 200 (xem `N_TOI_DA` trong `DoDac.cpp`).
 
 ### Số liệu đo (`results/`)
 
@@ -92,10 +121,10 @@ Yêu cầu: Python 3 với `pandas`, `matplotlib`, `numpy` (Fedora: `sudo dnf in
 python3 ve_do_thi.py
 ```
 
-Script đọc `results/solieu_tonghop.csv` và tạo 16 ảnh trong `graphs/`:
+Script đọc số liệu thô `results/solieu_tho.csv`, tự tính trung bình và độ lệch chuẩn, rồi tạo 16 ảnh trong `graphs/`:
 
 - Mỗi giải thuật có 2 đồ thị riêng (thời gian và số phép toán), thang tuyến tính, có vẽ chồng đường lý thuyết c·f(n). Hằng số c được fit bằng trung vị của y / f(n).
-- 4 đồ thị so sánh (`sosanh_1D_*`, `sosanh_2D_*`), thang log–log, có ghi chú cảnh báo trên ảnh.
+- 4 đồ thị so sánh (`sosanh_1D_*`, `sosanh_2D_*`), thang log–log.
 
 ## 6. Môi trường đo
 
